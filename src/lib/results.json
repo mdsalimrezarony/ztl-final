@@ -1,1 +1,43 @@
-{"checkedAt":"","url":"","claims":{},"routes":{},"rules":""}
+{
+ "checkedAt": "26 Dec 2026, 17:46 (Dhaka)",
+ "url": "https://ztl-final.vercel.app",
+ "claims": {
+  "F1": "Pass on the public site, 1280 and 390 px",
+  "F2": "Pass on the public site, 1280 and 390 px",
+  "F3": "Pass on the public site, 1280 and 390 px",
+  "F4": "Pass on the public site, 1280 and 390 px",
+  "F5": "Pass on the public site, 1280 and 390 px",
+  "F6": "Pass on the public site, 1280 and 390 px",
+  "F7": "Pass on the public site, 1280 and 390 px",
+  "F8": "Pass on the public site, 1280 and 390 px",
+  "F9": "Pass on the public site, 1280 and 390 px",
+  "F10": "Pass on the public site, 1280 and 390 px"
+ },
+ "routes": {
+  "/": "200, own heading; no console error in the first browser run",
+  "/app": "200, own heading; no console error in the first browser run",
+  "/app/ladder": "200, own heading; no console error in the first browser run",
+  "/app/coach": "200, own heading; no console error in the first browser run",
+  "/app/skills": "200, own heading; no console error in the first browser run",
+  "/app/employer": "200, own heading; no console error in the first browser run",
+  "/app/demand": "200, own heading; no console error in the first browser run",
+  "/app/curriculum": "200, own heading; no console error in the first browser run",
+  "/app/outcomes": "200, own heading; no console error in the first browser run",
+  "/app/research": "200, own heading; no console error in the first browser run",
+  "/app/shield": "200, own heading; no console error in the first browser run",
+  "/features": "200, own heading; no console error in the first browser run",
+  "/demo-user": "200, own heading; no console error in the first browser run",
+  "/demo-admin": "200, own heading; no console error in the first browser run",
+  "/admin": "200, own heading; no console error in the first browser run",
+  "/data": "200, own heading; no console error in the first browser run",
+  "/security": "200, own heading; no console error in the first browser run",
+  "/architecture": "200, own heading; no console error in the first browser run",
+  "/presentation": "200, own heading; no console error in the first browser run",
+  "/pitchdeck": "200, own heading; no console error in the first browser run",
+  "/audit": "200, own heading; no console error in the first browser run",
+  "/launch": "200, own heading; no console error in the first browser run",
+  "/docs": "200, own heading; no console error in the first browser run",
+  "/prompt": "200, own heading; no console error in the first browser run"
+ },
+ "rules": "15 of 15 script tests pass. On a slow connection some pages first took over 20 seconds to load; those checks were run again and passed. Not confirmed: deck arrow keys and the reset behind Try it links, because the page did not load in time."
+}
