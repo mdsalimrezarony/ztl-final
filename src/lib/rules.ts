@@ -14,7 +14,7 @@ export function firstYear(p: Path) {
   return { net, sum: `${tk(p.payTk)} x ${12 - p.months} months - ${tk(p.costTk)} = ${tk(net)}` };
 }
 export function ladder(who: Profile, on: Switches = {}, hidden: string[] = []) {
-  const ranked: Ranked[] = [], excluded: { path: Path; reason: string; rule: string }[] = [];
+  const ranked: Ranked[] = [], excluded: { path: Path; reason: string; reasonBn?: string; rule: string }[] = [];
   let message = "";
   const age = who.age ?? 18;
   if (on.R4 !== false && age < 18) {
@@ -22,9 +22,9 @@ export function ladder(who: Profile, on: Switches = {}, hidden: string[] = []) {
     return { ranked, excluded: PATHS.map((path) => ({ path, reason: m, rule: "R4" })), message: m };
   }
   for (const path of PATHS) {
-    if (on.R2 !== false && EDU.indexOf(path.entry) > EDU.indexOf(who.education)) excluded.push({ path, rule: "R2", reason: `Needs ${EDU_LABEL[path.entry]}` });
-    else if (on.R3 !== false && path.months > who.earnWithinMonths) excluded.push({ path, rule: "R3", reason: `Takes ${path.months} months; your limit is ${who.earnWithinMonths}` });
-    else if (on.R3 !== false && path.costTk > who.budgetTk) excluded.push({ path, rule: "R3", reason: `Costs ${tk(path.costTk)}; your budget is ${tk(who.budgetTk)}` });
+    if (on.R2 !== false && EDU.indexOf(path.entry) > EDU.indexOf(who.education)) excluded.push({ path, rule: "R2", reason: `Needs ${EDU_LABEL[path.entry]}`, reasonBn: `${EDU_LABEL[path.entry]} পাস লাগবে` });
+    else if (on.R3 !== false && path.months > who.earnWithinMonths) excluded.push({ path, rule: "R3", reason: `Takes ${path.months} months; your limit is ${who.earnWithinMonths}`, reasonBn: `${path.months} মাস লাগে; আপনার সময় ${who.earnWithinMonths} মাস` });
+    else if (on.R3 !== false && path.costTk > who.budgetTk) excluded.push({ path, rule: "R3", reason: `Costs ${tk(path.costTk)}; your budget is ${tk(who.budgetTk)}`, reasonBn: `খরচ ${path.costTk} টাকা; আপনার বাজেট ${who.budgetTk} টাকা` });
     else ranked.push({ ...path, ...firstYear(path) });
   }
   ranked.sort((a, b) => Number(hidden.includes(a.id)) - Number(hidden.includes(b.id)) || b.net - a.net);

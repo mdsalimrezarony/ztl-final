@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { DISTRICTS, EDU, EDU_LABEL, NOTES, PEOPLE, ROLES, T1, T2 } from "@/lib/data";
+import { DISTRICTS, EDU, EDU_LABEL, NEXT_BN, NOTES, PEOPLE, ROLES, T1, T2 } from "@/lib/data";
 import type { Edu, Person } from "@/lib/data";
 import { checkOffer, findNotes, guard, ladder, match, openingsNow, readText, skillName, tk } from "@/lib/rules";
 import type { Fields, Guard } from "@/lib/rules";
@@ -23,8 +23,9 @@ export function ProfileFields({ v, on }: { v: Prof; on: (p: Partial<Prof>) => vo
 }
 
 export function Ladder() {
-  const id = useParam("person"), s = useStore();
-  const who = PEOPLE.find((p) => p.id === id) ?? s.me;
+  const id = useParam("person"), s = useStore(), edu = useParam("edu"), d = useParam("d"), m = Number(useParam("m")), b = Number(useParam("b"));
+  const typed = EDU.includes(edu as Edu) && m >= 0 && m <= 60 && b >= 0 && b <= 10000000 ? { ...s.me, education: edu as Edu, district: DISTRICTS.some(([x]) => x === d) ? d! : s.me.district, earnWithinMonths: m, budgetTk: b } : null;
+  const who = typed ?? PEOPLE.find((p) => p.id === id) ?? s.me;
   return <LadderFor key={who.id + (id ? "" : JSON.stringify(s.me))} who={who} />;
 }
 function LadderFor({ who }: { who: Person }) {
@@ -42,13 +43,13 @@ function LadderFor({ who }: { who: Person }) {
           <article key={x.id} className="rung">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4"><h2>{i + 1}. {t(x.title, x.titleBn)} <Tag>{x.id}</Tag></h2><strong className="text-xl text-brand">{tk(x.net)}</strong></div>
             <p className="text-mute">{t("First-year net", "প্রথম বছরের নিট আয়")}: {x.sum}</p>
-            <p><b>{t("Next step", "পরের কাজ")}:</b> {x.nextStep}</p>
+            <p><b>{t("Next step", "পরের কাজ")}:</b> {t(x.nextStep, NEXT_BN[x.id])}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               <Btn q onClick={() => { const had = s.saved.includes(x.id); set((q) => ({ saved: had ? q.saved.filter((i2) => i2 !== x.id) : [...q.saved, x.id] })); log({ actor: "Job seeker", action: had ? "Undo saved path" : "Save path", after: x.id, why: "Person's own choice", recordIds: [x.id], human: had ? "removed" : "saved" }); }}>{s.saved.includes(x.id) ? t("Saved. Undo", "সেভ হয়েছে। ফেরত") : t("Save", "সেভ")}</Btn>
               <Btn q onClick={() => set((q) => ({ hidden: q.hidden.includes(x.id) ? q.hidden.filter((h) => h !== x.id) : [...q.hidden, x.id] }))}>{s.hidden.includes(x.id) ? t("Unhide", "আবার দেখাও") : t("Rank last", "শেষে রাখো")}</Btn>
             </div>
           </article>))}</div>}
-        {r.excluded.length > 0 && <Box title={t(`${r.excluded.length} paths do not fit`, `${r.excluded.length}টি পথ মেলেনি`)}><ul className="space-y-1">{r.excluded.map((x) => <li key={x.path.id}><b>{x.path.id} {t(x.path.title, x.path.titleBn)}:</b> {x.reason} ({x.rule})</li>)}</ul></Box>}
+        {r.excluded.length > 0 && <Box title={t(`${r.excluded.length} paths do not fit`, `${r.excluded.length}টি পথ মেলেনি`)}><ul className="space-y-1">{r.excluded.map((x) => <li key={x.path.id}><b>{x.path.id} {t(x.path.title, x.path.titleBn)}:</b> {t(x.reason, x.reasonBn ?? x.reason)} ({x.rule})</li>)}</ul></Box>}
         <Why>Sum: monthly pay x (12 - training months) - cost. Highest first. Pay and cost are sample, assumption, and pay is not guaranteed. Name, gender and district never change this order (R3).{r.ranked.length > 3 && ` Also fits: ${r.ranked.slice(3).map((x) => `${x.id} ${tk(x.net)}`).join(", ")}.`}</Why>
         <Go q href="/app/shield?sample=T-2">{t("Next: check a job offer before you pay", "এরপর: টাকা দেওয়ার আগে অফার যাচাই")}</Go>
       </div>}
@@ -84,7 +85,7 @@ export function Coach() {
       {f && <div aria-live="polite"><Box title={f.missing.length ? t("One thing is missing", "একটি তথ্য বাকি") : t("Did we understand you?", "ঠিক বুঝেছি?")}>
         <p className="mb-2"><Tag>{layer}</Tag> {why}</p>
         <ProfileFields v={f} on={(x) => setF({ ...f, ...x })} />
-        <div className="mt-3"><Go q href="/app/ladder">{t("Next: open my ladder", "এরপর: আমার মই")}</Go> <Btn q disabled={[f.education, f.district, f.earnWithinMonths, f.budgetTk].includes(null)} onClick={() => { if (s.memory) set((q) => ({ me: { ...q.me, education: f.education!, district: f.district!, earnWithinMonths: f.earnWithinMonths!, budgetTk: f.budgetTk! } })); log({ actor: "Job seeker", action: "Confirm fields", after: `${f.education}, ${f.district}`, why: "Person checked the fields", human: "confirmed" }); setWhy(s.memory ? t("Saved to this browser.", "এই ব্রাউজারে সেভ হয়েছে।") : t("Memory is off, so nothing was saved.", "মেমোরি বন্ধ, কিছু সেভ হয়নি।")); }}>{t("Yes, save these", "হ্যাঁ, সেভ করো")}</Btn></div>
+        <div className="mt-3">{![f.education, f.district, f.earnWithinMonths, f.budgetTk].includes(null) && <Go q href={`/app/ladder?edu=${f.education}&d=${f.district}&m=${f.earnWithinMonths}&b=${f.budgetTk}`}>{t("Next: open my ladder", "এরপর: আমার মই")}</Go>} <Btn q disabled={[f.education, f.district, f.earnWithinMonths, f.budgetTk].includes(null)} onClick={() => { if (s.memory) set((q) => ({ me: { ...q.me, education: f.education!, district: f.district!, earnWithinMonths: f.earnWithinMonths!, budgetTk: f.budgetTk! } })); log({ actor: "Job seeker", action: "Confirm fields", after: `${f.education}, ${f.district}`, why: "Person checked the fields", human: "confirmed" }); setWhy(s.memory ? t("Saved to this browser.", "এই ব্রাউজারে সেভ হয়েছে।") : t("Memory is off, so nothing was saved.", "মেমোরি বন্ধ, কিছু সেভ হয়নি।")); }}>{t("Save to this browser", "এই ব্রাউজারে সেভ করো")}</Btn></div>
         <Why>Steps run: A4 Guard {g?.decision}, A1 Reader done. The rules convert Bangla digits, হাজার and মাস. Nothing is saved until you press Save.</Why>
       </Box></div>}
       <Box title={t("What this browser remembers", "এই ব্রাউজার যা মনে রাখে")}>

@@ -110,7 +110,7 @@ export function Admin() {
   const rowsFor = s.audit.filter((a) => a.recordIds.includes(m.id));
   const act = (st: "approved" | "rejected" | "proposed") => {
     if (st !== "approved" && !why.trim()) { setMsg("Write a short reason first."); return; }
-    setMsg(decide(m.id, st, why.trim() || m.reason, hours ?? m.hours) ? (st === "approved" ? "Approved. A notice is now on Nusrat's page." : "Saved in the audit log.") : "Already decided. Nothing changed."); setWhy("");
+    setMsg(decide(m.id, st, why.trim() || m.reason, hours ?? m.hours) ? (st === "approved" ? m.programmeId === "PR-01" ? "Approved. A notice is now on Nusrat's page." : "Approved." : "Saved in the audit log.") : "Already decided. Nothing changed."); setWhy("");
   };
   const all = [...SKILLS.map((x) => [x.id, x.nameEn]), ...ROLES.map((x) => [x.id, x.title]), ...PATHS.map((x) => [x.id, x.title]), ...PEOPLE.map((x) => [x.id, x.name]), ...s.postings.map((x) => [x.id, `${x.employer}, ${x.status}`]), ...PROGRAMMES.map((x) => [x.id, x.name]), ...s.proposals.map((x) => [x.id, `${skillName(x.skillId)}, ${x.status}`]), ...s.outcomes.map((x) => [x.graduateId, x.status]), ...NOTES.map((x) => [x.id, x.text])];
   const hit = find.trim() ? all.filter((r) => r.join(" ").toLowerCase().includes(find.trim().toLowerCase())).slice(0, 12) : [];

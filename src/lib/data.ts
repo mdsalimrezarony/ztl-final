@@ -49,6 +49,16 @@ export const PATHS: Path[] = [
   { id: "L-07", title: "Sewing operator", titleBn: "সেলাই অপারেটর", entry: "class8", months: 2, costTk: 1000, payTk: 12000, nextStep: "Ask a training centre for a free machine trial day.", bnqfLevel: null },
   { id: "L-08", title: "Care giving", titleBn: "কেয়ার গিভিং", entry: "class8", months: 3, costTk: 6000, payTk: 13000, nextStep: "Ask a local clinic what care assistants do each day.", bnqfLevel: null },
 ];
+export const NEXT_BN: Record<string, string> = {
+  "L-01": "কাছের প্রশিক্ষণ কেন্দ্রে গিয়ে সোলার সহকারী কোর্সের পরের তারিখ জেনে নিন।",
+  "L-02": "কোর্সের টাকা দেওয়ার আগে একদিন কাছের মেরামতের দোকানে কাজ দেখুন।",
+  "L-03": "কাছের পার্সেল হাবে জিজ্ঞেস করুন কী কাগজ লাগে। যোগ দেওয়ার জন্য টাকা দেবেন না।",
+  "L-04": "এক্সেলে এক মাসের বিক্রির হিসাব বানিয়ে কাজের প্রমাণ হিসেবে রাখুন।",
+  "L-05": "কাউকে টাকা দেওয়ার আগে BMET-এ এজেন্সির লাইসেন্স যাচাই করুন।",
+  "L-06": "আগে সোলার সহকারী হিসেবে শুরু করুন, পরে টেকনিশিয়ান কোর্সের খোঁজ নিন।",
+  "L-07": "প্রশিক্ষণ কেন্দ্রে একদিন বিনামূল্যে মেশিন চালিয়ে দেখতে চান।",
+  "L-08": "কাছের ক্লিনিকে জিজ্ঞেস করুন সেবাকর্মীরা প্রতিদিন কী কাজ করেন।",
+};
 export const PEOPLE: Person[] = [
   { id: "P-101", name: "Nusrat (demo)", age: 22, district: "Dhaka", education: "hsc", budgetTk: 5000, earnWithinMonths: 6, skills: [{ skillId: "SK06", evidence: "task" }, { skillId: "SK03", evidence: "self" }] },
   { id: "P-102", name: "Rakib (demo)", age: 19, district: "Rangpur", education: "ssc", budgetTk: 5000, earnWithinMonths: 3, skills: [] },

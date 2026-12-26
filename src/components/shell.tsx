@@ -17,7 +17,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <Link href="/" className="mr-auto inline-flex min-h-11 items-center gap-2 text-xl font-bold text-brand"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden><path d="M4 1v24M18 1v24M4 7h14M4 13h14M4 19h14" stroke="#E9A23B" strokeWidth="3" /></svg>KajSetu</Link>
           <button type="button" className={c + "order-2 text-brand sm:order-4"} onClick={() => set((s) => ({ lang: s.lang === "en" ? "bn" : "en" }))}>{lang === "en" ? "বাংলা" : "English"}</button>
           <nav aria-label="Main" className="order-3 flex w-full items-center overflow-x-auto text-[15px] sm:w-auto sm:overflow-visible">
-            {NAV.map(([h, en, bn]) => <Link key={h} href={h} aria-current={path === h ? "page" : undefined} className={c + (path === h ? "text-brand underline decoration-gold decoration-4 underline-offset-8" : "text-ink")}>{t(en, bn)}</Link>)}
+            {NAV.map(([h, en, bn]) => <Link key={h} href={h} prefetch={false} aria-current={path === h ? "page" : undefined} className={c + (path === h ? "text-brand underline decoration-gold decoration-4 underline-offset-8" : "text-ink")}>{t(en, bn)}</Link>)}
             <a href="#more" className={c}>{t("More", "আরও")}</a>
           </nav>
         </div>
@@ -25,7 +25,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <main id="main">{children}</main>
       <footer id="more" className="mt-8 border-t border-line bg-white"><div className="mx-auto max-w-5xl px-4 py-5">
         <p className="font-bold">{t("All pages", "সব পাতা")}</p>
-        <div className="grid grid-cols-2 sm:grid-cols-4">{[...NAV.map(([h, e]) => [h, e]), ...MORE].map(([h, e]) => <Link key={h} href={h} className="inline-flex min-h-11 items-center text-brand underline">{e}</Link>)}</div>
+        <div className="grid grid-cols-2 sm:grid-cols-4">{[...NAV.map(([h, e]) => [h, e]), ...MORE].map(([h, e]) => <Link key={h} href={h} prefetch={false} className="inline-flex min-h-11 items-center text-brand underline">{e}</Link>)}</div>
         <p className="mt-3 text-sm text-mute">Sample, assumption: people, employers, pay, cost and openings are fictional demo data. No job is guaranteed.</p>
       </div></footer>
     </>
