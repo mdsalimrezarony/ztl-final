@@ -1,0 +1,12 @@
+import { Box, Page, Scroll } from "@/components/ui";
+export const metadata = { title: "Security | KajSetu" };
+const roles = [["Job seeker", "Own profile, demand", "Coach, export, delete", "Approve; see others"], ["Employer", "Own circulars", "Draft, publish", "See seeker profiles"], ["Coordinator", "Own programmes, cohorts", "Approve modules, save outcomes", "Edit openings"], ["Admin", "Queue, audit", "Reject, override", "Edit audit"]];
+const threats = [["Fake visa offers", "R8 flags money, guarantees and rush"], ["Circulars that ask a fee", "R6 rejects them"], ["Inflated placement", "R9 shows people not reached"], ["Exposed budget", "Another person's data is refused (E6)"], ["Orders hidden in text", "Text is data; model output is checked against a schema and by code"], ["AI route abuse", "10 calls per visitor per 10 minutes, 300 a day"]];
+const T = ({ h, r }: { h: string[]; r: string[][] }) => <Scroll><table className="min-w-[520px]"><thead><tr>{h.map((x) => <th key={x}>{x}</th>)}</tr></thead><tbody>{r.map((x) => <tr key={x[0]}>{x.map((c) => <td key={c}>{c}</td>)}</tr>)}</tbody></table></Scroll>;
+export default function P() {
+  return <Page title="How KajSetu stays safe"><Box title="This demo has no real login"><p>Anyone can open every screen, and each screen acts as one role in your own browser. The role limits below are a plan for the server, not a protection in this demo. Do not enter real personal data.</p></Box>
+    <Box title="Roles and planned server rules"><T h={["Role", "Sees", "Can do", "Cannot"]} r={roles} /><p className="mt-2">Planned: signed sessions, a role check on each server call, row-level access by owner, and an append-only audit table.</p></Box>
+    <Box title="Threats and answers"><T h={["Threat", "Answer"]} r={threats} /></Box>
+    <Box title="In place now"><ul className="list-disc pl-5"><li>The AI route checks type, length, range and allowed values. Forms check fields before saving.</li><li>React escapes output. No user text is run as HTML.</li><li>Headers: Content-Security-Policy, HSTS, nosniff and frame-ancestors none.</li><li>The model key is read only on the server.</li></ul></Box>
+    <Box title="Known limits"><ul className="list-disc pl-5"><li>Rate limits live in server memory, so they are per server copy and restart with it.</li><li>The CSP allows inline scripts, which Next.js static pages need.</li><li>Audit rows live in the browser, so a person can clear them.</li></ul></Box></Page>;
+}

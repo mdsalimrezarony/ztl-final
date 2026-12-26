@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@theme inline {
+  --color-brand: #0f5c4c;
+  --color-paper: #fbf8f1;
+  --color-ink: #14213d;
+  --color-gold: #e9a23b;
+  --color-brick: #b23a2e;
+  --color-line: #ddd5c3;
+  --color-mute: #4d5870;
+  --font-sans: var(--font-hind);
+}
+body { background: #fbf8f1; color: #14213d; font-family: var(--font-hind), sans-serif; line-height: 1.55; }
+:focus-visible { outline: 3px solid #e9a23b; outline-offset: 2px; }
+h1 { font-size: 1.75rem; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: .4rem; }
+main a:not([class]) { color: #0f5c4c; text-decoration: underline; overflow-wrap: anywhere; }
+select, input[type=text], input[type=number], textarea { width: 100%; min-height: 44px; border: 1px solid #7b8396; border-radius: 6px; background: #fff; padding: .5rem .65rem; font: inherit; }
+label > span { display: block; font-weight: 600; font-size: .95rem; }
+summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: #0f5c4c; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: .45rem .6rem .45rem 0; border-bottom: 1px solid #ddd5c3; vertical-align: top; }
+@media (min-width: 640px) { h1 { font-size: 2.25rem; } }
+/* bamboo ladder: two rails, each path is a rung */
+.ladder { position: relative; padding: .5rem 1.6rem; }
+.ladder::before, .ladder::after { content: ""; position: absolute; top: 0; bottom: 0; width: 12px; border-radius: 6px; background: repeating-linear-gradient(180deg, #e9a23b 0 54px, #a86c14 54px 58px); }
+.ladder::before { left: 4px; } .ladder::after { right: 4px; }
+.rung { position: relative; background: #fff; border-top: 9px solid #e9a23b; border-bottom: 1px solid #ddd5c3; margin: 0 -14px .9rem; padding: .7rem .9rem; z-index: 1; border-radius: 4px; }

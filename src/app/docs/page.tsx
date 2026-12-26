@@ -1,0 +1,13 @@
+import { Box, Page } from "@/components/ui";
+import { RULES, SOURCES } from "@/lib/data";
+export const metadata = { title: "Docs | KajSetu" };
+export default function P() {
+  return <Page title="Guides, decisions, tests and limits">
+    <Box title="Guides"><ul className="list-disc pl-5"><li>Job seeker: open Coach, press &ldquo;Understand me&rdquo;, save the fields, then open your ladder.</li><li>College: open Colleges, analyse a programme, then approve a module in Admin.</li><li>Employer: open Employers, check the fields, then publish.</li></ul></Box>
+    <Box title="Rules"><dl>{Object.entries(RULES).map(([k, v]) => <div key={k} className="py-1"><dt className="inline font-bold">{k}. </dt><dd className="inline">{v}</dd></div>)}</dl></Box>
+    <Box title="Terms"><p>Competency (দক্ষতা): a task done to a standard. Skills gap (দক্ষতার ঘাটতি): asked but missing. BNQF (যোগ্যতা কাঠামো): the 10-level national ladder. NSDA (দক্ষতা উন্নয়ন কর্তৃপক্ষ): the skills authority. RPL (পূর্ব অভিজ্ঞতার স্বীকৃতি): a certificate for skill learned at work. Circular (নিয়োগ বিজ্ঞপ্তি): a job notice.</p></Box>
+    <Box title="Sources, checked 26 Dec 2026 (supplied with the brief)"><ul className="space-y-2">{SOURCES.map((s) => <li key={s.id}><b>{s.id}.</b> <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a>: {s.fact}.</li>)}</ul><p className="mt-2">Every other number is an assumption.</p></Box>
+    <Box title="Decisions"><ul className="list-disc pl-5"><li>The live model is off until a person gives consent. Backup rules are the default.</li><li>The live model only reads the coach&apos;s text into fields. Circulars, offers, rankings and explanations use fixed rules.</li><li>Each screen acts as one demo role, so every feature opens without a login.</li><li>Rule switches cover R2, R3 and R4, the rules that change ranking. Safety rules R6 and R8 cannot be switched off.</li><li>No BNQF level is shown on a path because we have no source for one.</li></ul></Box>
+    <Box title="Tests"><p>Script tests cover the rules, sums and edge cases. Browser tests press each feature on the public site at 1280 and 390 px. Results are on <a href="/audit">the audit page</a>.</p></Box>
+    <Box title="Known limits"><ul className="list-disc pl-5"><li>Openings are samples plus submitted circulars. No job site is scraped.</li><li>Pay and cost are not verified. No job is guaranteed.</li><li>Regional speech may be misread. The offer check looks for known words and can miss new tricks.</li><li>Bangla covers the job seeker screens and main buttons. Admin and document pages are mostly in English.</li><li>The live model has not been graded, because no key was used in our tests.</li><li>Laws are named for guidance. This is not legal advice.</li></ul></Box></Page>;
+}
