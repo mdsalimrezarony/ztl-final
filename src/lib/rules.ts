@@ -19,7 +19,7 @@ export function ladder(who: Profile, on: Switches = {}, hidden: string[] = []) {
   const age = who.age ?? 18;
   if (on.R4 !== false && age < 18) {
     const m = age < 14 ? "Under 14: no work path is shown. Please stay in school and talk to a teacher." : "Age 14-17: study and safe training only. No work path is shown.";
-    return { ranked, excluded: PATHS.map((path) => ({ path, reason: m, rule: "R4" })), message: m };
+    return { ranked, excluded: PATHS.map((path) => ({ path, reason: m, reasonBn: "১৮ বছরের নিচে কাজের পথ দেখানো হয় না।", rule: "R4" })), message: m };
   }
   for (const path of PATHS) {
     if (on.R2 !== false && EDU.indexOf(path.entry) > EDU.indexOf(who.education)) excluded.push({ path, rule: "R2", reason: `Needs ${EDU_LABEL[path.entry]}`, reasonBn: `${EDU_LABEL[path.entry]} পাস লাগবে` });
